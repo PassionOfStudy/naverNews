@@ -11,14 +11,14 @@ import time
 import os
 
 # 키워드, URL
-keyword = '[포토]'
+keyword = '패션'
 
 # 어제 날짜 계산 (YYYYMMDD 형식)
 yesterday = datetime.now() - timedelta(days=1)
 date_str = yesterday.strftime('%Y%m%d')
 
-# 날짜 필터가 포함된 URL 생성
-url = f'https://search.naver.com/search.naver?where=news&query={keyword}&pd=3&ds={date_str}&de={date_str}'
+# 날짜 필터가 포함된 URL 생성 (photo=1 옵션 추가)
+url = f'https://search.naver.com/search.naver?where=news&query={keyword}&pd=3&ds={date_str}&de={date_str}&photo=1'
 
 # results 디렉토리 생성
 results_dir = os.path.join(os.path.dirname(__file__), "results")
